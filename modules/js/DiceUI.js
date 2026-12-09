@@ -133,6 +133,10 @@ define([
             const rolls = [];
 
             for (const newResult of rollResults) {
+                if (Number(newResult.playerId) !== Number(active.params.attacker)) {
+                    continue;
+                }
+
                 const player = active.players.find(p => Number(p.result.playerId) === Number(newResult.playerId));
                 if (!player) {
                     continue;
